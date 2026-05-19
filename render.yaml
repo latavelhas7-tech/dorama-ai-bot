@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: dorama-ai-bot
+    runtime: python
+    buildCommand: apt-get update && apt-get install -y ffmpeg && pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_ID
+        sync: false
+      - key: PIX_KEY
+        sync: false
+      - key: TONCOIN_ADDRESS
+        sync: false
+      - key: VIP_PRICE_BRL
+        value: "29.90"
+      - key: VIP_PRICE_TON
+        value: "2.5"
+      - key: DID_API_KEY
+        sync: false
+    autoDeploy: true
